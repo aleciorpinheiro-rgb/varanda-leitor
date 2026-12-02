@@ -356,7 +356,8 @@
   }
   async function worker(){
     const max = mode === 'img' ? 3 : 1;
-    while (working < max){
+    // Só abre uma nova fila se houver página para buscar (evita laço infinito quando tudo já carregou)
+    while (working < max && nextToRender() !== null){
       working++;
       (async () => {
         let p;
