@@ -5,19 +5,14 @@
 - `revista.pdf` — a edição. O leitor separa sozinho as páginas duplas e corta as marcas da gráfica, o que dá 68 páginas.
 - `capa.jpg` — imagem de 1200×630 que aparece na prévia do link no WhatsApp, Facebook, LinkedIn e X.
 
-## Antes de publicar
-1. Depois de publicar, abra `index.html` e troque `SEU-ENDERECO` (2 lugares, no topo) pelo endereço final. Sem isso, a capa não aparece na prévia do link.
-2. O PDF tem cerca de 24 MB. Funciona bem, porque o leitor mostra a capa logo e prepara as outras páginas enquanto a pessoa lê. Se der para exportar uma versão "para web", com menos de 10 MB, o celular abre ainda mais rápido.
+## Onde está no ar
+- Leitor: https://aleciorpinheiro-rgb.github.io/varanda-leitor/
+- Arquivos: https://github.com/aleciorpinheiro-rgb/varanda-leitor (publicado pelo GitHub Pages, gratuito).
 
-## Publicar no Google AI Studio
-1. Em aistudio.google.com, vá em **Build** e crie um app.
-2. Peça ao Gemini: *"Substitua o app por este index.html estático, sem React"* e cole o conteúdo do `index.html`. Envie também o `revista.pdf` e a `capa.jpg` para a raiz do projeto.
-3. Clique em **Deploy** (Cloud Run). Você recebe um endereço público.
+## Como atualizar
+No GitHub, abra o repositório, clique em **Add file → Upload files** e envie o arquivo novo com o mesmo nome (ex.: `revista.pdf`). Em 1 a 2 minutos o site atualiza sozinho.
 
-Se o AI Studio não aceitar o PDF por ser grande, hospede o PDF em outro lugar e abra o leitor com
-`https://aleciorpinheiro-rgb.github.io/varanda-leitor/?pdf=https://endereco-do-pdf/revista.pdf`. Esse outro servidor precisa permitir acesso de outros sites (CORS). O Google Drive **não** permite.
-
-Opções mais simples e gratuitas para uma página estática como esta: **Netlify Drop** (app.netlify.com/drop, é só arrastar a pasta), **GitHub Pages** ou **Cloudflare Pages**.
+O PDF tem cerca de 24 MB, e o GitHub aceita até 25 MB pelo site. O leitor mostra a capa logo e prepara as outras páginas enquanto a pessoa lê. Se der para exportar uma versão "para web", com menos de 10 MB, o celular abre ainda mais rápido.
 
 ## Usar nas redes sociais
 - Instagram e TikTok não mostram um leitor dentro do post. Use o link na bio, no adesivo de link dos stories ou nos destaques.
