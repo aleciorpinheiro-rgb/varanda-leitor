@@ -15,21 +15,21 @@
 3. Clique em **Deploy** (Cloud Run). Você recebe um endereço público.
 
 Se o AI Studio não aceitar o PDF por ser grande, hospede o PDF em outro lugar e abra o leitor com
-`https://SEU-ENDERECO/?pdf=https://endereco-do-pdf/revista.pdf`. Esse outro servidor precisa permitir acesso de outros sites (CORS). O Google Drive **não** permite.
+`https://aleciorpinheiro-rgb.github.io/varanda-leitor/?pdf=https://endereco-do-pdf/revista.pdf`. Esse outro servidor precisa permitir acesso de outros sites (CORS). O Google Drive **não** permite.
 
 Opções mais simples e gratuitas para uma página estática como esta: **Netlify Drop** (app.netlify.com/drop, é só arrastar a pasta), **GitHub Pages** ou **Cloudflare Pages**.
 
 ## Usar nas redes sociais
 - Instagram e TikTok não mostram um leitor dentro do post. Use o link na bio, no adesivo de link dos stories ou nos destaques.
 - No WhatsApp, Facebook, LinkedIn e X o link aparece com a capa.
-- Para mandar o leitor já aberto em uma página: `https://SEU-ENDERECO/#p=40`. O número é a página da revista. No botão compartilhar também dá para marcar "Abrir na página atual".
+- Para mandar o leitor já aberto em uma página: `https://aleciorpinheiro-rgb.github.io/varanda-leitor/#p=40`. O número é a página da revista. No botão compartilhar também dá para marcar "Abrir na página atual".
 
 ## Incorporar em um site
 Clique no botão `< >` do leitor e copie o código. Ele funciona em blocos "HTML personalizado" ou "Incorporar" do WordPress, Wix, Squarespace e Google Sites:
 
 ```html
 <div style="position:relative;width:100%;aspect-ratio:16/10;max-width:1200px;margin:auto">
-  <iframe src="https://SEU-ENDERECO/?embed=1" title="Varanda — revista da Marquise"
+  <iframe src="https://aleciorpinheiro-rgb.github.io/varanda-leitor/?embed=1" title="Varanda — revista da Marquise"
     style="position:absolute;inset:0;width:100%;height:100%;border:0"
     allow="fullscreen; clipboard-write" allowfullscreen loading="lazy"></iframe>
 </div>
