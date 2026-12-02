@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Varanda — Revista Marquise</title>
+<meta name="description" content="Varanda, a revista da Marquise. Um lugar para viver e inspirar: arte, design, arquitetura e lifestyle.">
+<meta name="theme-color" content="#ffe3ca">
+
+<!-- Prévia nas redes sociais. Troque SEU-ENDERECO pelo endereço final do leitor. -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Varanda — Feito à mão, feito arte.">
+<meta property="og:description" content="Folheie a nova edição da revista Varanda, da Marquise.">
+<meta property="og:image" content="https://SEU-ENDERECO/capa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://SEU-ENDERECO/">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --peach:#ffe3ca;      /* fundo da capa */
+    --peach-2:#f8d2b2;
+    --cream:#fff6ee;
+    --terra:#b9603f;      /* logo VARANDA */
+    --terra-dark:#8e4228;
+    --ink:#3a2a22;
+    --muted:#8c6e5f;
+    --line:#efc9a9;
+    --serif:"Playfair Display",Georgia,serif;
+    --sans:"Archivo",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  [hidden]{display:none!important}
+  html,body{height:100%;overflow:hidden}
+  body{background:var(--peach);color:var(--ink);font-family:var(--sans)}
+  button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+  a{color:inherit}
+  svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+
+  .app{display:flex;flex-direction:column;height:100%;height:100dvh}
+
+  /* Cabeçalho */
+  header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 20px;background:var(--cream);border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:baseline;gap:14px;min-width:0}
+  .wordmark{font-family:var(--serif);font-weight:400;font-size:24px;letter-spacing:.22em;color:var(--terra);line-height:1}
+  .tagline{font-family:var(--serif);font-size:14px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tagline em{color:var(--ink)}
+  .tools{display:flex;gap:2px;flex-shrink:0}
+  .tools button{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--terra-dark)}
+  .tools button:hover{background:var(--peach)}
+
+  /* Palco */
+  main{flex:1;position:relative;display:flex;align-items:center;justify-content:center;padding:18px;min-height:0;
+       background:radial-gradient(120% 90% at 50% 40%, #ffeedd 0%, var(--peach) 55%, var(--peach-2) 100%)}
+  .stf__parent{margin:0 auto;filter:drop-shadow(0 18px 28px rgba(142,66,40,.22))}
+  .page{background:#fff}
+  .page img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
+  .page img:not([src]){visibility:hidden}
+  .page:has(img:not([src]))::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px;border:2px solid var(--line);border-top-color:var(--terra);border-radius:50%;animation:spin 1s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+
+  .side{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;background:var(--cream);color:var(--terra-dark);display:grid;place-items:center;z-index:5;box-shadow:0 4px 14px rgba(142,66,40,.18)}
+  .side:hover{background:var(--terra);color:var(--cream)}
+  .side.prev{left:14px}.side.next{right:14px}
+  .side[disabled]{opacity:0;pointer-events:none}
+
+  /* Rodapé */
+  footer{display:flex;align-items:center;justify-content:center;gap:16px;padding:9px 16px;background:var(--cream);border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+  #pageInfo{font-family:var(--serif);font-size:15px;color:var(--ink);min-width:70px;text-align:center}
+  footer input[type=range]{width:min(340px,48vw);accent-color:var(--terra)}
+  .hint{font-size:12px;letter-spacing:.04em}
+
+  /* Abertura */
+  .loader{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px;background:var(--peach);z-index:10}
+  .loader .over{font-family:var(--serif);font-size:15px;color:var(--ink)}
+  .loader .big{font-family:var(--serif);font-size:clamp(44px,11vw,96px);letter-spacing:.2em;margin-right:-.2em;color:var(--terra);line-height:1}
+  .loader .motto{font-family:var(--serif);font-size:clamp(18px,3.4vw,26px);color:var(--terra-dark)}
+  .loader .motto em{font-weight:600}
+  .loader .cats{font-size:11px;letter-spacing:.34em;color:var(--ink);text-transform:uppercase}
+  .bar{width:180px;height:2px;background:var(--line);overflow:hidden;margin-top:10px}
+  .bar i{display:block;height:100%;width:0;background:var(--terra);transition:width .2s}
+  .loader .t{font-size:12px;color:var(--muted);letter-spacing:.06em}
+  .loader label{margin-top:6px;padding:10px 20px;border:1px solid var(--terra);color:var(--terra-dark);border-radius:999px;cursor:pointer;font-size:14px}
+  .loader input{display:none}
+
+  /* Janelas */
+  .modal{position:fixed;inset:0;background:rgba(58,42,34,.45);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+  .modal.open{display:flex}
+  .card{background:var(--cream);border-radius:16px;padding:24px;width:min(460px,100%);box-shadow:0 20px 50px rgba(58,42,34,.25)}
+  .card h2{font-family:var(--serif);font-weight:400;font-size:24px;margin-bottom:14px}
+  .card h2 em{color:var(--terra)}
+  .card p{font-size:13px;color:var(--muted);margin:12px 0 6px}
+  .card textarea,.card input[type=text]{width:100%;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:10px;font:12px ui-monospace,Consolas,monospace;resize:none}
+  .row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+  .row a,.row button{flex:1;min-width:120px;text-align:center;padding:10px;border-radius:999px;background:#fff;border:1px solid var(--line);text-decoration:none;font-size:14px}
+  .row a:hover,.row button:hover{border-color:var(--terra);color:var(--terra-dark)}
+  .row .primary{background:var(--terra);border-color:var(--terra);color:var(--cream)}
+  .row .primary:hover{background:var(--terra-dark);color:var(--cream)}
+  .close{float:right;font-size:24px;line-height:1;color:var(--muted)}
+
+  /* Zoom */
+  .zoom{position:fixed;inset:0;background:var(--peach);z-index:60;display:none;overflow:auto;cursor:zoom-out}
+  .zoom.open{display:block}
+  .zoom img{display:block;width:min(1400px,100%);margin:0 auto;box-shadow:0 0 40px rgba(142,66,40,.2)}
+
+  .toast{position:fixed;bottom:72px;left:50%;transform:translateX(-50%);background:var(--terra);color:var(--cream);padding:8px 18px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none;z-index:70}
+  .toast.show{opacity:1}
+
+  body.embed .hide-embed{display:none!important}
+  @media (max-width:760px){ .tagline,.hint{display:none} }
+  @media (max-width:560px){
+    .hide-mobile{display:none!important}
+    header{padding:8px 12px} .wordmark{font-size:20px}
+    main{padding:12px 0}
+    .side{width:38px;height:38px;opacity:.9}.side.prev{left:6px}.side.next{right:6px}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div class="brand">
+      <span class="wordmark">VARANDA</span>
+      <span class="tagline">Um lugar para <em>viver</em> e <em>inspirar</em></span>
+    </div>
+    <div class="tools">
+      <button id="btnSound" title="Som de página"><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path id="soundOn" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/><path id="soundOff" d="M16 9l6 6M22 9l-6 6" style="display:none"/></svg></button>
+      <button id="btnShare" title="Compartilhar"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg></button>
+      <button id="btnEmbed" class="hide-embed hide-mobile" title="Incorporar em um site"><svg viewBox="0 0 24 24"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg></button>
+      <a id="btnDownload" class="hide-embed" title="Baixar PDF" download><button tabindex="-1"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5M4 20h16"/></svg></button></a>
+      <button id="btnFull" title="Tela cheia"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+  </header>
+
+  <main id="stage">
+    <div class="loader" id="loader">
+      <div class="over">Um lugar para <em>viver</em> e <em>inspirar</em></div>
+      <div class="big">VARANDA</div>
+      <div class="motto">Feito à <em>mão</em>, feito <em>arte</em>.</div>
+      <div class="cats">Arte · Design · Arquitetura · Lifestyle</div>
+      <div class="bar"><i id="loadBar"></i></div>
+      <div class="t" id="loadText">Abrindo a revista…</div>
+    </div>
+    <div id="book"></div>
+    <button class="side prev" id="prev" title="Página anterior" hidden><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button class="side next" id="next" title="Próxima página" hidden><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  </main>
+
+  <footer id="footer" hidden>
+    <span id="pageInfo">1 / 1</span>
+    <input type="range" id="slider" min="1" max="1" value="1" aria-label="Ir para a página">
+    <span class="hint hide-mobile">Clique duas vezes na página para ampliar</span>
+  </footer>
+</div>
+
+<div class="modal" id="shareModal">
+  <div class="card">
+    <button class="close" data-close>×</button>
+    <h2>Compartilhe a <em>Varanda</em></h2>
+    <p>Link</p>
+    <input type="text" id="shareLink" readonly>
+    <div class="row">
+      <button id="copyLink" class="primary">Copiar link</button>
+      <a id="shWhats" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="shFace" target="_blank" rel="noopener">Facebook</a>
+      <a id="shLinked" target="_blank" rel="noopener">LinkedIn</a>
+      <a id="shX" target="_blank" rel="noopener">X</a>
+      <a id="shMail">E-mail</a>
+    </div>
+    <p><label><input type="checkbox" id="sharePage"> Abrir na página atual</label></p>
+  </div>
+</div>
+
+<div class="modal" id="embedModal">
+  <div class="card">
+    <button class="close" data-close>×</button>
+    <h2>Incorporar em um <em>site</em></h2>
+    <p>Cole este código no seu site (WordPress, Wix, Squarespace, Google Sites — bloco "HTML" ou "Incorporar"):</p>
+    <textarea id="embedCode" rows="6" readonly></textarea>
+    <div class="row"><button id="copyEmbed" class="primary">Copiar código</button></div>
+  </div>
+</div>
+
+<div class="zoom" id="zoom"><img id="zoomImg" alt="Página ampliada"></div>
+<div class="toast" id="toast"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script type="module">
+  // ====== CONFIGURAÇÃO ======
+  // PDF da edição (na mesma pasta) ou endereço completo. Também aceita ?pdf=outra-edicao.pdf na URL.
+  const PDF_PADRAO = 'revista.pdf';
+  const TITULO     = 'Varanda — revista da Marquise';
+  // Margem das marcas de corte da gráfica, em pontos (TrimBox do PDF). Use 0 para PDFs sem marcas.
+  const CORTE_PT   = 21;
+  // ==========================
+
+  import * as pdfjsLib from 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs';
+  pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+  if (params.get('embed') === '1') document.body.classList.add('embed');
+  const pdfUrl = params.get('pdf') || PDF_PADRAO;
+  $('btnDownload').href = pdfUrl;
+
+  let pdf, flip = null, ratio = 1.3;
+  const slots = [];          // uma entrada por página da revista: {p: página do PDF, half: null|0|1}
+  const srcs = [];           // imagem pronta de cada página
+  const state = {};          // página do PDF -> 'busy' | 'done'
+  let alvoAltura = 1600, working = false;
+
+  // 1) Lê o tamanho das páginas (rápido) e descobre quais são páginas duplas
+  async function prepare(source){
+    pdf = await pdfjsLib.getDocument(source).promise;
+    const n = pdf.numPages;
+    for (let i = 1; i <= n; i++){
+      const page = await pdf.getPage(i);
+      const v = page.getViewport({ scale: 1 });
+      const w = v.width - 2*CORTE_PT, h = v.height - 2*CORTE_PT;
+      if (w > h * 1.15){ slots.push({p:i, half:0}, {p:i, half:1}); }
+      else { slots.push({p:i, half:null}); if (i === 1) ratio = h / w; }
+      $('loadBar').style.width = (i/n*100) + '%';
+    }
+    alvoAltura = Math.round(Math.min(1900, Math.max(1300, innerHeight * (devicePixelRatio || 1) * 1.1)));
+  }
+
+  // 2) Desenha uma página do PDF, sem as marcas de corte, e divide se for dupla
+  async function renderPdfPage(p){
+    state[p] = 'busy';
+    const page = await pdf.getPage(p);
+    const base = page.getViewport({ scale: 1 });
+    const scale = alvoAltura / (base.height - 2*CORTE_PT);
+    const vp = page.getViewport({ scale, offsetX: -CORTE_PT*scale, offsetY: -CORTE_PT*scale });
+    const c = document.createElement('canvas');
+    c.width = Math.round((base.width - 2*CORTE_PT) * scale);
+    c.height = Math.round((base.height - 2*CORTE_PT) * scale);
+    const ctx = c.getContext('2d');
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, c.width, c.height);
+    await page.render({ canvasContext: ctx, viewport: vp }).promise;
+    page.cleanup();
+
+    const mine = slots.map((s, i) => s.p === p ? i : -1).filter(i => i >= 0);
+    for (const i of mine){
+      let out = c;
+      if (slots[i].half !== null){
+        const hw = Math.round(c.width / 2);
+        out = document.createElement('canvas');
+        out.width = hw; out.height = c.height;
+        out.getContext('2d').drawImage(c, slots[i].half * hw, 0, hw, c.height, 0, 0, hw, c.height);
+      }
+      const blob = await new Promise(r => out.toBlob(r, 'image/jpeg', 0.86));
+      srcs[i] = URL.createObjectURL(blob);
+      document.querySelectorAll(`.page[data-i="${i}"] img`).forEach(img => img.src = srcs[i]);
+    }
+    c.width = c.height = 0;
+    state[p] = 'done';
+  }
+
+  // 3) Prepara primeiro as páginas perto de onde a pessoa está lendo
+  function nextToRender(){
+    const cur = flip ? flip.getCurrentPageIndex() : 0;
+    let best = null, bestD = Infinity;
+    slots.forEach((s, i) => {
+      if (state[s.p]) return;
+      const d = i >= cur ? i - cur : (cur - i) * 2;
+      if (d < bestD){ bestD = d; best = s.p; }
+    });
+    return best;
+  }
+  async function worker(){
+    if (working) return;
+    working = true;
+    let p;
+    while ((p = nextToRender()) !== null){
+      try { await renderPdfPage(p); } catch(e){ console.error(e); state[p] = 'done'; }
+    }
+    working = false;
+  }
+
+  function buildBook(){
+    const stage = $('stage');
+    const portrait = stage.clientWidth < stage.clientHeight;
+    const availH = stage.clientHeight - (portrait ? 24 : 36);
+    const availW = stage.clientWidth - (portrait ? 24 : 140);
+    let h = availH, w = h / ratio;
+    if ((portrait ? w : w*2) > availW){ w = portrait ? availW : availW / 2; h = w * ratio; }
+
+    const el = $('book');
+    el.innerHTML = '';
+    slots.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'page';
+      d.dataset.i = i;
+      if (i === 0 || i === slots.length - 1) d.dataset.density = 'hard';
+      const img = document.createElement('img');
+      img.alt = `Página ${i+1}`; img.draggable = false;
+      if (srcs[i]) img.src = srcs[i];
+      d.appendChild(img);
+      el.appendChild(d);
+    });
+
+    flip = new St.PageFlip(el, {
+      width: Math.round(w), height: Math.round(h),
+      size: 'fixed', showCover: true, usePortrait: true,
+      mobileScrollSupport: false, maxShadowOpacity: 0.35, flippingTime: 800,
+    });
+    flip.loadFromHTML(el.querySelectorAll('.page'));
+    flip.on('flip', () => { updateUi(); worker(); });
+    flip.on('changeState', e => { if (e.data === 'flipping') pageSound(); });
+    flip.on('changeOrientation', updateUi);
+
+    const start = parseInt((location.hash.match(/p=(\d+)/) || [])[1] || '1', 10);
+    if (start > 1) flip.turnToPage(Math.min(start, slots.length) - 1);
+    updateUi();
+  }
+
+  const current = () => flip ? flip.getCurrentPageIndex() + 1 : 1;
+
+  function updateUi(){
+    const n = current(), total = slots.length, land = flip.getOrientation() === 'landscape';
+    $('pageInfo').textContent = (land && n > 1 && n < total) ? `${n}–${n+1} / ${total}` : `${n} / ${total}`;
+    $('slider').max = total; $('slider').value = n;
+    $('prev').disabled = n <= 1;
+    $('next').disabled = n >= total || (land && n > 1 && n + 1 >= total);
+    history.replaceState(null, '', location.pathname + location.search + (n > 1 ? `#p=${n}` : ''));
+  }
+
+  async function start(source){
+    try{
+      await prepare(source);
+      $('loadText').textContent = 'Preparando a capa…';
+      await renderPdfPage(1);
+      $('loader').remove();
+      ['prev','next','footer'].forEach(id => $(id).hidden = false);
+      buildBook();
+      worker();
+    }catch(err){
+      console.error(err);
+      $('loadText').innerHTML = 'Não encontrei a revista (<code>' + pdfUrl + '</code>).<br>Para testar, escolha um PDF do computador:';
+      $('loadBar').parentElement.remove();
+      const lb = document.createElement('label');
+      lb.innerHTML = 'Escolher PDF<input type="file" accept="application/pdf">';
+      lb.querySelector('input').onchange = async e => {
+        const f = e.target.files[0]; if (!f) return;
+        lb.remove(); $('loadText').textContent = 'Abrindo…';
+        start({ data: new Uint8Array(await f.arrayBuffer()) });
+      };
+      $('loader').appendChild(lb);
+    }
+  }
+
+  // Som de página virando (gerado no navegador: papel deslizando + estalo final)
+  let audio = null, lastSound = 0;
+  let soundOn = localStorage.getItem('varanda-som') !== 'off';
+  function paintSound(){
+    $('soundOn').style.display = soundOn ? '' : 'none';
+    $('soundOff').style.display = soundOn ? 'none' : '';
+    $('btnSound').title = soundOn ? 'Desligar som' : 'Ligar som';
+  }
+  paintSound();
+  $('btnSound').onclick = () => { soundOn = !soundOn; localStorage.setItem('varanda-som', soundOn ? 'on' : 'off'); paintSound(); if (soundOn) pageSound(); };
+  function noiseBurst(t0, dur, freqFrom, freqTo, peak, q){
+    const len = Math.ceil(audio.sampleRate * dur);
+    const buf = audio.createBuffer(1, len, audio.sampleRate);
+    const d = buf.getChannelData(0);
+    let last = 0;
+    for (let i = 0; i < len; i++){ last = last * 0.6 + (Math.random()*2 - 1) * 0.4; d[i] = last; }
+    const src = audio.createBufferSource(); src.buffer = buf;
+    const bp = audio.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = q;
+    bp.frequency.setValueAtTime(freqFrom, t0); bp.frequency.exponentialRampToValueAtTime(freqTo, t0 + dur);
+    const g = audio.createGain();
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(peak, t0 + dur * 0.35);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    src.connect(bp).connect(g).connect(audio.destination);
+    src.start(t0); src.stop(t0 + dur);
+  }
+  function pageSound(){
+    if (!soundOn) return;
+    const now = performance.now();
+    if (now - lastSound < 250) return; lastSound = now;
+    try{
+      audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+      if (audio.state === 'suspended') audio.resume();
+      const t = audio.currentTime + 0.01, v = 0.9 + Math.random()*0.2;
+      noiseBurst(t, 0.42 * v, 2600, 900, 0.5, 0.8);        // papel deslizando
+      noiseBurst(t + 0.36 * v, 0.09, 1600, 500, 0.35, 1.2); // página assentando
+    }catch(_){}
+  }
+
+  // Navegação
+  $('prev').onclick = () => flip && flip.flipPrev();
+  $('next').onclick = () => flip && flip.flipNext();
+  $('slider').oninput = e => { if (!flip) return; flip.turnToPage(e.target.value - 1); updateUi(); worker(); };
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape'){ $('zoom').classList.remove('open'); document.querySelectorAll('.modal.open').forEach(m=>m.classList.remove('open')); }
+    if (!flip || document.querySelector('.modal.open')) return;
+    if (e.key === 'ArrowRight') flip.flipNext();
+    if (e.key === 'ArrowLeft') flip.flipPrev();
+  });
+
+  // Zoom
+  $('book').addEventListener('dblclick', e => {
+    const img = e.target.closest('.page')?.querySelector('img');
+    if (!img || !img.src) return;
+    $('zoomImg').src = img.src; $('zoom').classList.add('open'); $('zoom').scrollTop = 0;
+  });
+  $('zoom').onclick = () => $('zoom').classList.remove('open');
+
+  $('btnFull').onclick = () => document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.();
+
+  // Redimensionar
+  let rt;
+  addEventListener('resize', () => {
+    if (!flip) return;
+    clearTimeout(rt);
+    rt = setTimeout(() => {
+      const n = current();
+      flip.destroy();
+      const b = document.createElement('div'); b.id = 'book';
+      $('stage').insertBefore(b, $('prev'));
+      history.replaceState(null, '', location.pathname + location.search + (n > 1 ? `#p=${n}` : ''));
+      buildBook();
+    }, 250);
+  });
+
+  // Compartilhar
+  const toast = msg => { $('toast').textContent = msg; $('toast').classList.add('show'); setTimeout(() => $('toast').classList.remove('show'), 1800); };
+  const publicUrl = () => {
+    const u = new URL(location.href); u.searchParams.delete('embed'); u.hash = '';
+    if ($('sharePage').checked && current() > 1) u.hash = `p=${current()}`;
+    return u.toString();
+  };
+  function fillShare(){
+    const url = publicUrl(), enc = encodeURIComponent(url), txt = encodeURIComponent('Leia a nova Varanda, revista da Marquise:');
+    $('shareLink').value = url;
+    $('shWhats').href = `https://wa.me/?text=${txt}%20${enc}`;
+    $('shFace').href = `https://www.facebook.com/sharer/sharer.php?u=${enc}`;
+    $('shX').href = `https://twitter.com/intent/tweet?text=${txt}&url=${enc}`;
+    $('shLinked').href = `https://www.linkedin.com/sharing/share-offsite/?url=${enc}`;
+    $('shMail').href = `mailto:?subject=${encodeURIComponent(TITULO)}&body=${txt}%20${enc}`;
+  }
+  $('btnShare').onclick = async () => {
+    if (navigator.share && matchMedia('(pointer:coarse)').matches){
+      try { await navigator.share({ title: TITULO, url: publicUrl() }); return; } catch(_){}
+    }
+    fillShare(); $('shareModal').classList.add('open');
+  };
+  $('sharePage').onchange = fillShare;
+  $('copyLink').onclick = () => navigator.clipboard.writeText($('shareLink').value).then(() => toast('Link copiado'));
+
+  // Incorporar
+  $('btnEmbed').onclick = () => {
+    const u = new URL(location.href); u.hash = ''; u.searchParams.set('embed', '1');
+    $('embedCode').value =
+`<div style="position:relative;width:100%;aspect-ratio:16/10;max-width:1200px;margin:auto">
+  <iframe src="${u}" title="${TITULO}" style="position:absolute;inset:0;width:100%;height:100%;border:0" allow="fullscreen; clipboard-write" allowfullscreen loading="lazy"></iframe>
+</div>`;
+    $('embedModal').classList.add('open');
+  };
+  $('copyEmbed').onclick = () => navigator.clipboard.writeText($('embedCode').value).then(() => toast('Código copiado'));
+
+  document.querySelectorAll('.modal').forEach(m => m.addEventListener('click', e => {
+    if (e.target === m || e.target.hasAttribute('data-close')) m.classList.remove('open');
+  }));
+
+  start(pdfUrl);
+</script>
+</body>
+</html>
