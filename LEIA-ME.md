@@ -9,10 +9,16 @@
 - Leitor: https://aleciorpinheiro-rgb.github.io/varanda-leitor/
 - Arquivos: https://github.com/aleciorpinheiro-rgb/varanda-leitor (publicado pelo GitHub Pages, gratuito).
 
-## Como atualizar
-No GitHub, abra o repositório, clique em **Add file → Upload files** e envie o arquivo novo com o mesmo nome (ex.: `revista.pdf`). Em 1 a 2 minutos o site atualiza sozinho.
+## Como atualizar (nova edição)
+O leitor não abre o PDF direto: ele mostra as páginas como imagens otimizadas da pasta `paginas/`. Assim a capa aparece rápido, porque cada página tem cerca de 300 KB, contra os 24 MB do PDF inteiro. O PDF fica no site só para quem clicar em baixar.
 
-O PDF tem cerca de 24 MB, e o GitHub aceita até 25 MB pelo site. O leitor mostra a capa logo e prepara as outras páginas enquanto a pessoa lê. Se der para exportar uma versão "para web", com menos de 10 MB, o celular abre ainda mais rápido.
+1. No computador, na pasta do leitor, troque o `revista.pdf` pelo novo e rode:
+   `python gerar-paginas.py revista.pdf`
+   (na primeira vez, instale antes com `python -m pip install pymupdf`)
+2. Envie para o GitHub a pasta `paginas/` inteira e o `revista.pdf` novo.
+3. Em 1 a 2 minutos o site atualiza.
+
+O script separa sozinho as páginas duplas e remove as marcas de corte da gráfica.
 
 ## Usar nas redes sociais
 - Instagram e TikTok não mostram um leitor dentro do post. Use o link na bio, no adesivo de link dos stories ou nos destaques.
