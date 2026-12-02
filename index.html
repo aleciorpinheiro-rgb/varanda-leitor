@@ -42,12 +42,12 @@
   svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;display:block}
 
   /* Fundo: as cores da página aberta, desfocadas */
-  .ambient{position:fixed;inset:-10%;z-index:0;overflow:hidden}
-  .ambient img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(70px) saturate(1.25) brightness(.55);transform:scale(1.15);opacity:0;transition:opacity 1.4s var(--ease)}
-  .ambient img.on{opacity:1}
+  .ambient{position:fixed;inset:0;z-index:0;overflow:hidden}
+  .ambient canvas{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity 1.2s var(--ease);will-change:opacity}
+  .ambient canvas.on{opacity:1}
   .veil{position:fixed;inset:0;z-index:0;pointer-events:none;
     background:radial-gradient(90% 70% at 50% 45%, rgba(28,20,17,0) 0%, rgba(28,20,17,.55) 70%, rgba(28,20,17,.85) 100%)}
-  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.09;mix-blend-mode:overlay;
+  .grain{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.05;
     background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 
   /* Topo */
@@ -63,7 +63,7 @@
 
   /* Palco */
   main{position:fixed;inset:0;z-index:5;display:flex;align-items:center;justify-content:center;padding:74px 96px 104px}
-  .stf__parent{margin:0 auto;filter:drop-shadow(0 30px 50px rgba(0,0,0,.45)) drop-shadow(0 6px 12px rgba(0,0,0,.25))}
+  .stf__parent{margin:0 auto}
   .page{background:#fff}
   .page img{width:100%;height:100%;object-fit:contain;display:block;background:#fff}
   .page img:not([src]){visibility:hidden}
@@ -78,8 +78,7 @@
 
   /* Barra flutuante */
   .dock{position:fixed;left:50%;bottom:26px;z-index:20;transform:translateX(-50%);display:flex;align-items:center;gap:4px;
-        padding:6px;border-radius:999px;background:var(--glass);border:1px solid var(--hair);
-        -webkit-backdrop-filter:blur(18px) saturate(1.3);backdrop-filter:blur(18px) saturate(1.3);
+        padding:6px;border-radius:999px;background:rgba(30,22,18,.86);border:1px solid var(--hair);
         box-shadow:0 10px 30px rgba(0,0,0,.25);transition:opacity .5s var(--ease),transform .5s var(--ease)}
   .dock .icon{width:40px;height:40px}
   .count{display:flex;align-items:baseline;gap:8px;padding:0 14px;min-width:118px;justify-content:center;font-variant-numeric:tabular-nums}
@@ -171,7 +170,7 @@
 </style>
 </head>
 <body>
-<div class="ambient"><img id="amb1" alt=""><img id="amb2" alt=""></div>
+<div class="ambient"><canvas id="amb1" width="48" height="32"></canvas><canvas id="amb2" width="48" height="32"></canvas></div>
 <div class="veil"></div>
 <div class="grain"></div>
 
@@ -371,13 +370,22 @@
   }
 
   // Fundo com as cores da página
+  // Desenha a página numa tela minúscula (48x32) esticada: vira um degradê suave sem filtros pesados
   let ambOn = 1, ambSrc = '';
   function setAmbient(i){
-    const src = srcs[i]; if (!src || src === ambSrc) return;
+    const src = mini[i] || srcs[i]; if (!src || src === ambSrc) return;
     ambSrc = src;
-    const next = ambOn === 1 ? $('amb2') : $('amb1'), prev = ambOn === 1 ? $('amb1') : $('amb2');
-    next.onload = () => { next.classList.add('on'); prev.classList.remove('on'); };
-    next.src = src; ambOn = ambOn === 1 ? 2 : 1;
+    const im = new Image();
+    im.onload = () => {
+      if (ambSrc !== src) return;
+      const next = ambOn === 1 ? $('amb2') : $('amb1'), prev = ambOn === 1 ? $('amb1') : $('amb2');
+      const c = next.getContext('2d');
+      c.globalAlpha = 1; c.drawImage(im, -6, -4, 60, 40);
+      c.fillStyle = 'rgba(28,20,17,.5)'; c.fillRect(0, 0, 48, 32);
+      next.classList.add('on'); prev.classList.remove('on');
+      ambOn = ambOn === 1 ? 2 : 1;
+    };
+    im.src = src;
   }
 
   function buildBook(){
