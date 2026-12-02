@@ -1,7 +1,7 @@
 # Leitor digital — Varanda, revista da Marquise
 
 ## O que tem na pasta
-- `index.html` — o leitor, na identidade da Varanda (pêssego, terracota, Playfair Display). Tem virada de página com som (com botão para desligar), setas, teclado, barra de páginas, zoom com duplo clique, tela cheia, compartilhar, baixar o PDF e código para incorporar em sites.
+- `index.html` — o leitor, na identidade da Varanda (pêssego, terracota, Playfair Display). Tem virada de página com som (com botão para desligar), setas, teclado, barra de páginas, modo leitura com zoom (botão Ampliar ou duplo clique na página; +/−, Ctrl+roda do mouse, pinça no celular, páginas em alta resolução), tela cheia, compartilhar, baixar o PDF e código para incorporar em sites.
 - `revista.pdf` — a edição. O leitor separa sozinho as páginas duplas e corta as marcas da gráfica, o que dá 68 páginas.
 - `capa.jpg` — imagem de 1200×630 que aparece na prévia do link no WhatsApp, Facebook, LinkedIn e X.
 
@@ -15,7 +15,7 @@ O leitor não abre o PDF direto: ele mostra as páginas como imagens otimizadas 
 1. No computador, na pasta do leitor, troque o `revista.pdf` pelo novo e rode:
    `python gerar-paginas.py revista.pdf`
    (na primeira vez, instale antes com `python -m pip install pymupdf`)
-2. Envie para o GitHub a pasta `paginas/` inteira e o `revista.pdf` novo.
+2. Envie para o GitHub a pasta `paginas/` inteira (inclusive `paginas/hd/`, as páginas em alta usadas no zoom) e o `revista.pdf` novo.
 3. Em 1 a 2 minutos o site atualiza.
 
 O script separa sozinho as páginas duplas e remove as marcas de corte da gráfica.
